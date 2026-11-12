@@ -3,7 +3,7 @@
 class Auth
 {
     // Hash giả: để thời gian xử lý như nhau dù tài khoản có tồn tại hay không
-    const DUMMY_HASH = '$2y$10$fIGROns1n7kspBULGWQWw.vamUgYogp3lyMiPvPi3gjiJ4d0IyH5S';
+    private const DUMMY_HASH = '$2y$10$fIGROns1n7kspBULGWQWw.vamUgYogp3lyMiPvPi3gjiJ4d0IyH5S';
 
     // Kiểm tra tài khoản + mật khẩu. Đúng: trả về dòng users. Sai: trả về chuỗi thông báo lỗi.
     public static function attempt($username, $password)
@@ -29,8 +29,15 @@ class Auth
             'username'  => $user['username'],
             'full_name' => $user['full_name'],
             'role'      => $user['role_code'],
+            'must_change_password' => (bool) $user['must_change_password'],
         ];
         User::touchLastLogin($user['id']);
+    }
+
+    public static function markPasswordChanged()
+    {
+        $_SESSION['user']['must_change_password'] = false;
+        session_regenerate_id(true);
     }
 
     // Đăng xuất: xóa sạch session

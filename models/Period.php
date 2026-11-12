@@ -90,7 +90,8 @@ class Period extends Model
     {
         return self::all(
             'SELECT p.*, s.name AS semester_name, e.id AS evaluation_id, e.status AS evaluation_status,
-                    e.self_total, e.advisor_total, e.final_total, e.rating
+                    e.self_total, e.class_total, e.advisor_total, e.final_total, e.rating,
+                    e.self_note, e.class_note, e.advisor_note
                FROM evaluation_periods p
                JOIN semesters s ON s.id = p.semester_id
                LEFT JOIN evaluations e ON e.period_id = p.id AND e.student_id = ?

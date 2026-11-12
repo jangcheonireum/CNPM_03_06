@@ -129,6 +129,40 @@ class Review extends Model
         return [$total, $rating];
     }
 
+    public static function updateOfficialScores($evaluationId, $rows, $reason, $userId)
+    {
+        $lockedEvaluation = self::lockOfficialEvaluation($evaluationId);
+        if (!$lockedEvaluation || !in_array($lockedEvaluation['status'], EVAL_RESULT_VISIBLE, true)) {
+            throw new DomainException('Bài đánh giá không còn ở trạng thái có thể phúc khảo điểm.');
+        }
+        $current = Assessment::scores($evaluationId);
+        $st = Database::pdo()->prepare(
+            'UPDATE evaluation_scores SET advisor_score = ?, final_score = ? WHERE evaluation_id = ? AND item_id = ?'
+        );
+        $insertSt = Database::pdo()->prepare(
+            'INSERT INTO evaluation_scores (evaluation_id, item_id, advisor_score, final_score) VALUES (?, ?, ?, ?)'
+        );
+        foreach ($rows as $itemId => $row) {
+            if (isset($current[$itemId])) {
+                $st->execute([$row['score'], $row['score'], $evaluationId, $itemId]);
+            } else {
+                $insertSt->execute([$evaluationId, $itemId, $row['score'], $row['score']]);
+            }
+        }
+        $total = score_sum(array_column($rows, 'score'));
+        self::run(
+            'UPDATE evaluations SET advisor_total = ?, final_total = ?, rating = ?, status = ?, final_note = ?,
+                    finalized_at = ?, finalized_by = ? WHERE id = ?',
+            [$total, $total, rating_for($total), EVAL_FINAL, 'Phúc khảo: ' . $reason, now_str(), $userId, $evaluationId]
+        );
+        Approval::add($evaluationId, 'school', 'approve', 'Phúc khảo: ' . $reason, $userId);
+    }
+
+    public static function lockOfficialEvaluation($evaluationId)
+    {
+        return self::one('SELECT status FROM evaluations WHERE id = ? FOR UPDATE', [$evaluationId]);
+    }
+
     // Yêu cầu sinh viên chỉnh sửa: bắt buộc có lý do (kiểm tra ở controller). Lý do hiện cho sinh viên đọc.
     public static function requestEdit($evaluationId, $reason, $userId)
     {

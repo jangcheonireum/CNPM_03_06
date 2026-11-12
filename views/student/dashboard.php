@@ -54,5 +54,8 @@
             </table>
         </div>
     <?php endif; ?>
-    <p class="text-muted small mt-3">Xem điểm chi tiết các cấp và gửi khiếu nại sẽ có ở các giai đoạn sau.</p>
+    <p class="text-muted small mt-3">
+        Theo dõi điểm chi tiết và gửi khiếu nại tại mục
+        <a href="<?= e(url('student/results')) ?>">Kết quả của tôi</a>.
+    </p>
 <?php endif; ?>

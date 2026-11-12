@@ -39,6 +39,10 @@ class Controller
             flash('warning', 'Vui lòng đăng nhập để tiếp tục.');
             $this->redirect('auth/login');
         }
+        if (!empty(Auth::user()['must_change_password'])
+            && !in_array(Router::path(), ['auth/change-password', 'auth/save-password'], true)) {
+            $this->redirect('auth/change-password');
+        }
         return Auth::user();
     }
 
