@@ -54,8 +54,10 @@ $selfNote = $old['self_note'] ?? ($eval['self_note'] ?? '');
                     ?>
                     <tr>
                         <td class="fw-semibold"><?= e($it['code']) ?></td>
-                        <td><?= e($it['content']) ?>
-                            <?php if ($it['require_evidence']): ?><span class="soon-badge">Cần minh chứng</span><?php endif; ?></td>
+                        <td>
+                            <?= e($it['content']) ?>
+                            <?php if ($it['require_evidence']): ?><span class="badge text-bg-danger ms-1">Bắt buộc minh chứng</span><?php endif; ?>
+                        </td>
                         <td class="text-center">
                             <?= e(fmt_score($it['max_score'])) ?>
                             <?php if ($it['min_score'] < 0): ?><div class="small text-muted">(từ <?= e(fmt_score($it['min_score'])) ?>)</div><?php endif; ?>
@@ -85,6 +87,9 @@ $selfNote = $old['self_note'] ?? ($eval['self_note'] ?? '');
                                 <span class="small text-muted">— Chưa có minh chứng —</span>
                             <?php endif; ?>
                             <?php if ($canEdit): ?>
+                                <?php if ($it['require_evidence'] && !$files): ?>
+                                    <div class="badge text-bg-warning mb-1 text-wrap text-start">⚠️ Bắt buộc đính kèm file</div>
+                                <?php endif; ?>
                                 <div class="mt-1">
                                     <input type="file" class="form-control form-control-sm upload-input" name="evidence[<?= $id ?>][]"
                                            multiple accept=".pdf,.jpg,.jpeg,.png"

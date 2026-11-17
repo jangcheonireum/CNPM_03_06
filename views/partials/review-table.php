@@ -38,7 +38,10 @@ $oldNotes = $old['notes'] ?? [];
                 ?>
                 <tr>
                     <td class="fw-semibold"><?= e($it['code']) ?></td>
-                    <td><?= e($it['content']) ?></td>
+                    <td>
+                        <?= e($it['content']) ?>
+                        <?php if ($it['require_evidence']): ?><span class="badge text-bg-danger ms-1">Cần minh chứng</span><?php endif; ?>
+                    </td>
                     <td class="text-center"><?= e(fmt_score($it['max_score'])) ?></td>
                     <td class="text-center">
                         <strong><?= e(fmt_score($row['self_score'] ?? null)) ?></strong>
@@ -59,12 +62,12 @@ $oldNotes = $old['notes'] ?? [];
                         <?php foreach ($files as $f): ?>
                             <div class="file-line">
                                 <a href="<?= e(url('evidence/view/' . $f['id'])) ?>" target="_blank" rel="noopener"
-                                   title="<?= e($f['original_name']) ?>"><?= e($f['original_name']) ?></a>
+                                   title="<?= e($f['original_name']) ?>">📎 <?= e($f['original_name']) ?></a>
                                 <span class="text-muted">(<?= e(round($f['file_size'] / 1024)) ?> KB)</span>
                             </div>
                         <?php endforeach; ?>
-                        <?php if (!$files && $it['require_evidence']): ?><span class="small text-danger fw-semibold">Thiếu minh chứng</span>
-                        <?php elseif (!$files): ?><span class="small text-muted">Không có</span><?php endif; ?>
+                        <?php if (!$files && $it['require_evidence']): ?><span class="badge text-bg-danger">⚠️ Thiếu minh chứng</span>
+                        <?php elseif (!$files): ?><span class="small text-muted">—</span><?php endif; ?>
                     </td>
                 </tr>
             <?php endforeach; ?>
