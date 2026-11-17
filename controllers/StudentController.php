@@ -40,9 +40,10 @@ class StudentController extends Controller
             $p['phase'] = Period::phase($p);
             $p['show_result'] = in_array($p['evaluation_status'], EVAL_RESULT_VISIBLE, true);
             if ($p['evaluation_id']) {
-                $p['tree']      = Criteria::tree($p['framework_id']);
-                $p['scores']    = Assessment::scores($p['evaluation_id']);
-                $p['history']   = Approval::history($p['evaluation_id']);
+                $p['tree']       = Criteria::tree($p['framework_id']);
+                $p['scores']     = Assessment::scores($p['evaluation_id']);
+                $p['evidences']  = Assessment::evidencesByItem($p['evaluation_id']);
+                $p['history']    = Approval::history($p['evaluation_id']);
                 $p['complaints'] = Complaint::byEvaluation($p['evaluation_id']);
             }
             $periods[] = $p;

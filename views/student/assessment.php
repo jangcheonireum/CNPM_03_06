@@ -73,18 +73,24 @@ $selfNote = $old['self_note'] ?? ($eval['self_note'] ?? '');
                             <?php foreach ($files as $f): ?>
                                 <div class="file-line">
                                     <a href="<?= e(url('evidence/view/' . $f['id'])) ?>" target="_blank" rel="noopener"
-                                       title="<?= e($f['original_name']) ?>"><?= e($f['original_name']) ?></a>
+                                       title="<?= e($f['original_name']) ?>">📎 <?= e($f['original_name']) ?></a>
                                     <span class="text-muted">(<?= e(round($f['file_size'] / 1024)) ?> KB)</span>
                                     <?php if ($canEdit): ?>
-                                        <button type="submit" form="delform-<?= (int) $f['id'] ?>" class="btn btn-link btn-sm text-danger p-0"
+                                        <button type="submit" form="delform-<?= (int) $f['id'] ?>" class="btn btn-link btn-sm text-danger p-0 ms-1"
                                                 data-confirm="Xóa file &quot;<?= e($f['original_name']) ?>&quot;?">Xóa</button>
                                     <?php endif; ?>
                                 </div>
                             <?php endforeach; ?>
+                            <?php if (!$files && !$canEdit): ?>
+                                <span class="small text-muted">— Chưa có minh chứng —</span>
+                            <?php endif; ?>
                             <?php if ($canEdit): ?>
-                                <input type="file" class="form-control form-control-sm upload-input mt-1" name="evidence[<?= $id ?>][]"
-                                       multiple accept=".pdf,.jpg,.jpeg,.png"
-                                       data-remaining="<?= max(0, MAX_EVIDENCE_PER_ITEM - count($files)) ?>" data-max-size="<?= MAX_UPLOAD_BYTES ?>">
+                                <div class="mt-1">
+                                    <input type="file" class="form-control form-control-sm upload-input" name="evidence[<?= $id ?>][]"
+                                           multiple accept=".pdf,.jpg,.jpeg,.png"
+                                           data-remaining="<?= max(0, MAX_EVIDENCE_PER_ITEM - count($files)) ?>" data-max-size="<?= MAX_UPLOAD_BYTES ?>">
+                                    <small class="text-muted d-block" style="font-size:.74rem;">📎 PDF, JPG, PNG (&le; 5MB)</small>
+                                </div>
                                 <div class="form-text upload-msg text-danger"></div>
                             <?php endif; ?>
                         </td>

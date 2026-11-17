@@ -40,7 +40,14 @@ foreach ($tree as $cat) {
 </div>
 
 <?php if ($ev['status'] === EVAL_NEED_EDIT && $ev['advisor_note']): ?>
-    <div class="alert alert-warning"><strong>GVCN yêu cầu chỉnh sửa:</strong><br><?= nl2br(e($ev['advisor_note'])) ?></div>
+    <div class="alert alert-warning">
+        <strong>GVCN yêu cầu chỉnh sửa:</strong><br><?= nl2br(e($ev['advisor_note'])) ?>
+        <div class="mt-2">
+            <a href="<?= e(url('assessment/form/' . $period['id'])) ?>" class="btn btn-warning btn-sm">
+                ✏️ Chỉnh sửa điểm &amp; Bổ sung minh chứng ngay →
+            </a>
+        </div>
+    </div>
 <?php endif; ?>
 <?php if (in_array($ev['status'], EVAL_RESULT_VISIBLE, true) && !empty($ev['advisor_note'])): ?>
     <div class="alert alert-light border"><strong>Nhận xét của GVCN:</strong><br><?= nl2br(e($ev['advisor_note'])) ?></div>

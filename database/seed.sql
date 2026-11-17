@@ -419,6 +419,15 @@ INSERT INTO evaluation_scores (evaluation_id, item_id, self_score, class_score, 
 (17, 21, 3.9, NULL, NULL, NULL),
 (17, 22, 2.6, NULL, NULL, NULL);
 
+-- 13b. evidences (tệp minh chứng thực tế lưu tại storage/uploads/evidences/)
+INSERT INTO evidences (evaluation_id, item_id, original_name, stored_name, file_ext, mime_type, file_size, description, uploaded_by, created_at) VALUES
+(13, 16, 'Bang_diem_hoc_ky.png', '28723fd5968a6712730ba160ab9046d4.png', 'png', 'image/png', 448127, 'Bảng điểm tổng kết học tập', 4, '2026-10-29 09:10:00'),
+(13, 18, 'Chung_nhan_NCKH_cap_khoa.png', '5936bd047125735218555e101ae6124a.png', 'png', 'image/png', 510013, 'Giấy chứng nhận tham gia NCKH', 4, '2026-10-29 09:11:00'),
+(13, 23, 'Giay_khen_hoat_dong_Doan.png', '77c6ed6b0e221eb2f914de911bd46a66.png', 'png', 'image/png', 448127, 'Giấy khen phong trào thanh niên', 4, '2026-10-29 09:12:00'),
+(13, 24, 'Chung_nhan_tinh_nguyen_he.png', '9a5f17933727ba9bae12e20a6c9c1c39.png', 'png', 'image/png', 448127, 'Chứng nhận tình nguyện Mùa hè xanh', 4, '2026-10-29 09:13:00'),
+(13, 28, 'Giay_chung_nhan_hien_mau.png', 'b52c17a309ab86c6011f3bfaecd627e4.png', 'png', 'image/png', 673564, 'Chứng nhận tham gia hiến máu nhân đạo', 4, '2026-10-29 09:14:00'),
+(13, 30, 'Giai_nhi_Olympic_Tin_hoc.png', 'e2b7f265d33380cc724b2648a61f552c.png', 'png', 'image/png', 667332, 'Giấy khen giải Nhì Olympic Tin học', 4, '2026-10-29 09:14:30');
+
 -- 14. approvals (lịch sử duyệt)
 INSERT INTO approvals (evaluation_id, level, action, reason, actor_id, created_at) VALUES
 (1, 'class', 'submit', NULL, 4, '2026-06-03 20:30:00'),

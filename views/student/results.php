@@ -104,19 +104,36 @@
                                 <th class="text-center" style="width:5.5rem">Tự chấm</th>
                                 <th class="text-center" style="width:5.5rem">Lớp chấm</th>
                                 <?php if ($p['show_result']): ?><th class="text-center" style="width:5.5rem">Chính thức</th><?php endif; ?>
+                                <th style="width:14rem">Minh chứng</th>
                             </tr>
                             </thead>
                             <tbody>
-                            <?php foreach ($cat['items'] as $it): ?>
-                                <?php $row = $scores[$it['id']] ?? []; ?>
+                            <?php
+                            $evList = $p['evidences'] ?? [];
+                            foreach ($cat['items'] as $it):
+                                $row = $scores[$it['id']] ?? [];
+                                $files = $evList[$it['id']] ?? [];
+                            ?>
                                 <tr>
                                     <td class="fw-semibold"><?= e($it['code']) ?></td>
-                                    <td><?= e($it['content']) ?></td>
+                                    <td>
+                                        <?= e($it['content']) ?>
+                                        <?php if ($it['require_evidence']): ?><span class="soon-badge">Cần minh chứng</span><?php endif; ?>
+                                    </td>
                                     <td class="text-center"><?= e(fmt_score($row['self_score'] ?? null)) ?></td>
                                     <td class="text-center"><?= e(fmt_score($row['class_score'] ?? null)) ?></td>
                                     <?php if ($p['show_result']): ?>
                                         <td class="text-center fw-semibold text-success"><?= e(fmt_score($row['final_score'] ?? $row['advisor_score'] ?? null)) ?></td>
                                     <?php endif; ?>
+                                    <td>
+                                        <?php foreach ($files as $f): ?>
+                                            <div class="file-line">
+                                                <a href="<?= e(url('evidence/view/' . $f['id'])) ?>" target="_blank" rel="noopener" title="<?= e($f['original_name']) ?>">📎 <?= e($f['original_name']) ?></a>
+                                                <span class="text-muted">(<?= e(round($f['file_size'] / 1024)) ?> KB)</span>
+                                            </div>
+                                        <?php endforeach; ?>
+                                        <?php if (!$files): ?><span class="small text-muted">—</span><?php endif; ?>
+                                    </td>
                                 </tr>
                             <?php endforeach; ?>
                             </tbody>
